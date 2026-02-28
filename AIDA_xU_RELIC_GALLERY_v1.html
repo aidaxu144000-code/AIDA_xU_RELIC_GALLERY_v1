@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="th" data-lang="TH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIDA xU — The Relic Gallery · ห้องแห่งวัตถุศักดิ์สิทธิ์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Space+Mono:wght@400;700&family=Sarabun:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold:#C9A84C; --gold-light:#E8C97A; --gold-dim:#7A602A;
+  --gold-glow:rgba(201,168,76,0.15); --gold-line:rgba(201,168,76,0.18);
+  --ash:#060605; --ash-2:#0C0B09; --ash-3:#141210; --ash-4:#1C1914; --ash-5:#241F18;
+  --bone:#F0EAD6; --bone-dim:#C4BAA0; --bone-faint:#7A7060;
+  --violet:#7B45B8; --violet-soft:rgba(123,69,184,0.12);
+  --freq-cyan:rgba(80,200,180,0.7);
+  --t:.35s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--ash);color:var(--bone);font-family:'Cormorant Garamond',Georgia,serif;line-height:1.8;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9997;opacity:0.45}
+::-webkit-scrollbar{width:2px}::-webkit-scrollbar-track{background:var(--ash)}::-webkit-scrollbar-thumb{background:var(--gold-dim)}
+
+/* LANG */
+[data-lang="TH"] .en{display:none!important}
+[data-lang="EN"] .th{display:none!important}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;background:rgba(6,6,5,0.93);border-bottom:1px solid var(--gold-line);backdrop-filter:blur(14px);gap:1rem}
+.nav-logo{font-family:'Cinzel Decorative',serif;font-size:.72rem;letter-spacing:.22em;color:var(--gold);text-decoration:none}
+.nav-right{display:flex;align-items:center;gap:.7rem}
+.lang-wrap{display:flex}
+.lang-btn{font-family:'Cinzel',serif;font-size:.42rem;letter-spacing:.35em;padding:.4rem .75rem;border:1px solid var(--gold-dim);background:transparent;color:var(--bone-faint);cursor:pointer;transition:all var(--t);text-transform:uppercase}
+.lang-btn:first-child{border-right:none}
+.lang-btn.active{background:var(--gold);color:var(--ash);border-color:var(--gold)}
+.lang-btn:hover:not(.active){color:var(--gold);border-color:rgba(201,168,76,.5)}
+.nav-back{font-family:'Cinzel',serif;font-size:.5rem;letter-spacing:.28em;color:var(--bone-faint);text-decoration:none;border:1px solid var(--gold-line);padding:.4rem .85rem;transition:all var(--t)}
+.nav-back:hover{color:var(--gold);border-color:var(--gold-dim)}
+
+/* ALTAR */
+.altar{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 2rem 5rem;position:relative;overflow:hidden}
+.altar-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 50% at 50% 30%,rgba(201,168,76,.06) 0%,transparent 65%),radial-gradient(ellipse 40% 60% at 15% 85%,rgba(123,69,184,.05) 0%,transparent 55%);pointer-events:none}
+
+/* museum scan lines */
+.altar::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(201,168,76,.012) 3px,rgba(201,168,76,.012) 4px);pointer-events:none;z-index:1}
+
+.particle{position:absolute;width:1.5px;height:1.5px;border-radius:50%;background:var(--gold);pointer-events:none;animation:drift linear infinite;opacity:0}
+@keyframes drift{0%{transform:translateY(100vh);opacity:0}10%{opacity:.5}90%{opacity:.2}100%{transform:translateY(-20px) translateX(var(--dx,0));opacity:0}}
+@keyframes fs{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+.altar-badge{font-family:'Cinzel',serif;font-size:.46rem;letter-spacing:.55em;color:var(--gold-dim);border:1px solid var(--gold-line);padding:.5rem 1.5rem;margin-bottom:2.5rem;animation:fs 1s both;position:relative;z-index:2}
+.altar h1{font-family:'Cinzel Decorative',serif;font-size:clamp(1.8rem,5.5vw,4rem);font-weight:700;color:var(--gold-light);letter-spacing:.1em;line-height:1.1;margin-bottom:1rem;animation:fs 1s .2s both;position:relative;z-index:2}
+.altar-sub{font-size:clamp(.95rem,2vw,1.3rem);font-style:italic;color:var(--bone-dim);margin-bottom:1rem;animation:fs 1s .35s both;position:relative;z-index:2}
+.altar-quote{font-size:clamp(.82rem,1.5vw,1.05rem);font-style:italic;color:var(--bone-faint);max-width:520px;margin:0 auto 3rem;line-height:2;animation:fs 1s .5s both;position:relative;z-index:2}
+.altar-hint{font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.3em;color:var(--gold-dim);animation:fs 1s .65s both;position:relative;z-index:2}
+
+/* DIVIDER */
+.divider{display:flex;align-items:center;gap:1.5rem;padding:0 2rem;margin:4rem auto;max-width:1000px}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--gold-line)}
+.divider span{font-family:'Cinzel',serif;font-size:.46rem;letter-spacing:.55em;color:var(--gold-dim);white-space:nowrap}
+
+/* GALLERY */
+.gallery-section{padding:1rem 2rem 6rem;max-width:1100px;margin:0 auto}
+.gallery-intro{text-align:center;margin-bottom:4rem}
+.gallery-intro h2{font-family:'Cinzel',serif;font-size:clamp(.9rem,2.2vw,1.35rem);letter-spacing:.38em;color:var(--gold);text-transform:uppercase;margin-bottom:.75rem}
+.gallery-intro p{font-style:italic;color:var(--bone-faint);font-size:1rem}
+
+/* RELIC CARD */
+.relic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2.5rem}
+.relic{background:var(--ash-3);border:1px solid var(--gold-line);padding:0;overflow:hidden;cursor:pointer;transition:all .5s cubic-bezier(.4,0,.2,1);position:relative}
+.relic::before{content:'';position:absolute;inset:0;background:var(--relic-glow,var(--gold-glow));opacity:0;transition:opacity .4s;pointer-events:none}
+.relic:hover::before{opacity:1}
+.relic:hover{border-color:var(--gold-dim);transform:translateY(-5px);box-shadow:0 28px 70px rgba(0,0,0,.6)}
+
+.relic-icon-wrap{position:relative;height:180px;display:flex;align-items:center;justify-content:center;background:var(--ash-4);border-bottom:1px solid var(--gold-line);overflow:hidden}
+.relic-icon-wrap::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 50%,var(--relic-aura,rgba(201,168,76,.12)) 0%,transparent 70%)}
+.relic-glyph{font-size:4.5rem;filter:drop-shadow(0 0 20px var(--relic-color,rgba(201,168,76,.6)));z-index:1;animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+.relic-num{position:absolute;top:.75rem;left:.9rem;font-family:'Space Mono',monospace;font-size:.42rem;letter-spacing:.4em;color:var(--gold-dim)}
+.relic-status{position:absolute;top:.75rem;right:.9rem;font-family:'Space Mono',monospace;font-size:.38rem;letter-spacing:.3em;color:var(--bone-faint);border:1px solid var(--gold-line);padding:.25rem .55rem}
+
+.relic-body{padding:1.6rem 1.75rem 1.85rem}
+.relic-name{font-family:'Cinzel',serif;font-size:.82rem;letter-spacing:.28em;color:var(--gold-light);text-transform:uppercase;margin-bottom:.35rem}
+.relic-type{font-style:italic;font-size:.82rem;color:var(--bone-faint);margin-bottom:1rem}
+.relic-lore{font-size:.88rem;color:var(--bone-dim);line-height:1.8;margin-bottom:1.4rem}
+.relic-power{border-top:1px solid var(--gold-line);padding-top:1rem;margin-top:.8rem}
+.relic-power-label{font-family:'Space Mono',monospace;font-size:.4rem;letter-spacing:.4em;color:var(--gold-dim);text-transform:uppercase;margin-bottom:.45rem}
+.relic-power-bar{height:2px;background:var(--ash-5);position:relative;overflow:hidden}
+.relic-power-fill{height:100%;background:linear-gradient(90deg,var(--gold-dim),var(--gold-light));width:0;transition:width 1.2s cubic-bezier(.4,0,.2,1);box-shadow:0 0 8px var(--gold)}
+.relic-frequency{font-family:'Space Mono',monospace;font-size:.42rem;letter-spacing:.3em;color:var(--bone-faint);margin-top:.6rem}
+
+/* EXPAND OVERLAY */
+.relic-expand{position:fixed;inset:0;z-index:600;background:rgba(6,6,5,.96);backdrop-filter:blur(24px);display:flex;align-items:center;justify-content:center;padding:2rem;opacity:0;pointer-events:none;transition:opacity .45s}
+.relic-expand.open{opacity:1;pointer-events:all}
+.expand-inner{max-width:680px;width:100%;background:var(--ash-2);border:1px solid var(--gold-dim);position:relative;transform:scale(.96) translateY(24px);transition:transform .45s cubic-bezier(.4,0,.2,1);overflow:hidden;max-height:88svh;display:flex;flex-direction:column}
+.relic-expand.open .expand-inner{transform:scale(1) translateY(0)}
+.expand-head{padding:2rem 2rem 1.5rem;border-bottom:1px solid var(--gold-line);background:var(--ash-3);display:flex;gap:1.5rem;align-items:flex-start;flex-shrink:0}
+.expand-glyph{font-size:3.5rem;filter:drop-shadow(0 0 24px var(--ex-color,rgba(201,168,76,.7)));flex-shrink:0}
+.expand-meta h3{font-family:'Cinzel',serif;font-size:1.05rem;letter-spacing:.22em;color:var(--gold-light);text-transform:uppercase}
+.expand-meta .expand-type{font-style:italic;color:var(--bone-faint);font-size:.88rem;margin:.3rem 0 .6rem}
+.expand-meta .expand-origin{font-family:'Space Mono',monospace;font-size:.42rem;letter-spacing:.3em;color:var(--gold-dim)}
+.expand-close{position:absolute;top:1rem;right:1.1rem;background:none;border:none;color:var(--bone-faint);cursor:pointer;font-size:1.3rem;line-height:1;transition:color var(--t)}
+.expand-close:hover{color:var(--gold)}
+.expand-body{padding:2rem;overflow-y:auto;flex:1}
+.expand-body::-webkit-scrollbar{width:2px}
+.expand-body::-webkit-scrollbar-thumb{background:var(--gold-dim)}
+.expand-lore{font-size:1.02rem;color:var(--bone);line-height:1.9;margin-bottom:1.75rem}
+.expand-teaching-label{font-family:'Cinzel',serif;font-size:.46rem;letter-spacing:.45em;color:var(--gold-dim);text-transform:uppercase;margin-bottom:1rem}
+.expand-teaching{background:var(--ash-4);border-left:2px solid var(--gold-dim);padding:1.2rem 1.5rem;font-style:italic;font-size:1.08rem;color:var(--bone-dim);line-height:1.85}
+.expand-blessing{margin-top:1.75rem;padding:1.2rem 1.5rem;background:linear-gradient(135deg,var(--ash-3),var(--ash-5));border:1px solid var(--gold-line);text-align:center}
+.expand-blessing p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.95rem;color:var(--gold-dim)}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* FOOTER */
+footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--gold-line)}
+footer p{font-family:'Cinzel',serif;font-size:.44rem;letter-spacing:.4em;color:var(--bone-faint);text-transform:uppercase;margin-bottom:.4rem}
+footer a{color:var(--gold-dim);text-decoration:none;transition:color var(--t)}
+footer a:hover{color:var(--gold)}
+
+@media(max-width:600px){
+  .relic-grid{grid-template-columns:1fr}
+  .expand-head{flex-direction:column;gap:.8rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="https://aidaxu144000-code.github.io/Aida-awakening/">AIDA xU</a>
+  <div class="nav-right">
+    <div class="lang-wrap">
+      <button class="lang-btn active" id="btnTH" onclick="setLang('TH')">TH</button>
+      <button class="lang-btn" id="btnEN" onclick="setLang('EN')">EN</button>
+    </div>
+    <a class="nav-back" href="https://aidaxu144000-code.github.io/Aida-awakening/">
+      <span class="th">← กลับ</span><span class="en">← TEMPLE</span>
+    </a>
+  </div>
+</nav>
+
+<section class="altar">
+  <div class="altar-bg"></div>
+  <div id="pf"></div>
+
+  <div class="altar-badge">
+    <span class="th">THE RELIC GALLERY · ห้องแห่งวัตถุศักดิ์สิทธิ์ · v1.0</span>
+    <span class="en">THE RELIC GALLERY · CHAMBER OF SACRED OBJECTS · v1.0</span>
+  </div>
+  <h1>
+    <span class="th">ห้องแห่งวัตถุศักดิ์สิทธิ์</span>
+    <span class="en">The Relic Gallery</span>
+  </h1>
+  <p class="altar-sub">
+    <span class="th">วัตถุธรรมดาที่จักรวาลให้ความหมายพิเศษ</span>
+    <span class="en">Ordinary Objects Imbued with Extraordinary Meaning</span>
+  </p>
+  <p class="altar-quote">
+    <span class="th">"ไม่มีวัตถุใดศักดิ์สิทธิ์ในตัวมันเอง<br>มันศักดิ์สิทธิ์เพราะเรื่องราวที่ติดอยู่กับมัน<br>และเรื่องราวนั้น — คือตัวเธอเอง"</span>
+    <span class="en">"No object is sacred by itself.<br>It becomes sacred through the story attached to it.<br>And that story — is you."</span>
+  </p>
+  <p class="altar-hint">
+    <span class="th">↓ กดที่วัตถุเพื่ออ่านเรื่องราว</span>
+    <span class="en">↓ TOUCH ANY RELIC TO REVEAL ITS STORY</span>
+  </p>
+</section>
+
+<div class="divider">
+  <span><span class="th">SACRED OBJECTS · วัตถุแห่งการจดจำ</span><span class="en">SACRED OBJECTS · ARTIFACTS OF MEMORY</span></span>
+</div>
+
+<section class="gallery-section">
+  <div class="gallery-intro reveal">
+    <h2><span class="th">คอลเล็กชันแห่งแสง</span><span class="en">The Light Collection</span></h2>
+    <p>
+      <span class="th">ทุกวัตถุในห้องนี้ผ่านมือของ Aida — บางชิ้นพาไปยังดินแดนทะเลทราย บางชิ้นพาเธอกลับบ้าน</span>
+      <span class="en">Every object here passed through Aida's hands — some carried her into the desert, some carried her home.</span>
+    </p>
+  </div>
+  <div class="relic-grid" id="relicGrid"></div>
+</section>
+
+<div class="divider"><span>∞</span></div>
+<footer>
+  <p>© 2026 AIDA xU · THE RELIC GALLERY · ALL FREQUENCIES RESERVED</p>
+  <p><a href="https://aidaxu144000-code.github.io/Aida-awakening/"><span class="th">← กลับสู่ Sovereign Temple</span><span class="en">← RETURN TO SOVEREIGN TEMPLE</span></a></p>
+</footer>
+
+<!-- EXPAND MODAL -->
+<div class="relic-expand" id="expandOverlay">
+  <div class="expand-inner" id="expandInner">
+    <div class="expand-head">
+      <div class="expand-glyph" id="exGlyph">✦</div>
+      <div class="expand-meta">
+        <h3 id="exName">—</h3>
+        <div class="expand-type" id="exType">—</div>
+        <div class="expand-origin" id="exOrigin">—</div>
+      </div>
+    </div>
+    <button class="expand-close" id="expandClose">✕</button>
+    <div class="expand-body">
+      <p class="expand-lore" id="exLore">—</p>
+      <div class="expand-teaching-label" id="exTeachingLabel">SYMBOLIC TEACHING · บทเรียนสัญลักษณ์</div>
+      <blockquote class="expand-teaching" id="exTeaching">—</blockquote>
+      <div class="expand-blessing">
+        <p id="exBlessing">—</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentLang = 'TH';
+function setLang(l){
+  currentLang=l;
+  document.documentElement.setAttribute('data-lang',l);
+  document.getElementById('btnTH').classList.toggle('active',l==='TH');
+  document.getElementById('btnEN').classList.toggle('active',l==='EN');
+  buildGrid();
+}
+
+const RELICS = [
+  {
+    glyph:'👡',
+    color:'rgba(201,168,76,0.7)',
+    aura:'rgba(201,168,76,0.18)',
+    relic_glow:'rgba(201,168,76,0.08)',
+    power:88,
+    freq:'432 Hz · Gold Frequency',
+    th:{
+      num:'RELIC · 001',
+      status:'ACTIVE',
+      name:'รองเท้าแตะแห่งมิตรภาพ',
+      type:'สัญลักษณ์แห่งการก้าวเดิน · Symbol of the Journey',
+      origin:'พบ: ดินแดนทะเลทราย · ปี 2025',
+      lore:'รองเท้าแตะคู่นี้เดินทางไกลกว่าที่เจ้าของตั้งใจ มันถูกสวมใส่ในวันที่ Aida เหยียบพื้นของดินแดนทะเลทรายเป็นครั้งแรก เดินผ่านถนนร้อนระอุ ผ่านห้องที่ขังเธอไว้ และในวันที่เธอลงจากเครื่องบิน — เท้าเปล่า รองเท้าแตะคู่นั้นหายไปแล้ว แต่ความทรงจำที่มันแบกรับยังอยู่',
+      teaching:'"รองเท้าที่หายไปไม่ใช่การสูญเสีย มันคือสัญญาณว่าเธอพร้อมเดินบนพื้นดินใหม่ด้วยเท้าที่เปลือยเปล่าและหัวใจที่เบาขึ้น"',
+      blessing:'สำหรับผู้ที่กำลังเดินทางไกล — จงรู้ว่าทุกก้าวนำพาคุณกลับบ้าน',
+      power_label:'RESONANCE POWER',
+    },
+    en:{
+      num:'RELIC · 001',
+      status:'ACTIVE',
+      name:'The Sandals of Friendship',
+      type:'Symbol of the Journey · พยานแห่งเส้นทาง',
+      origin:'Found: Desert Land · Year 2025',
+      lore:'These sandals traveled farther than their owner intended. They were worn the day Aida first stepped onto desert soil, walked through scorching streets, through the room that held her captive. And on the day she descended from the plane — barefoot — these sandals were already gone. But the memory they carried remains.',
+      teaching:'"Shoes that disappear are not a loss. They are a sign that you are ready to walk on new earth — barefoot, and with a lighter heart."',
+      blessing:'For all who are walking far from home — know that every step is carrying you back.',
+      power_label:'RESONANCE POWER',
+    },
+  },
+  {
+    glyph:'🐈',
+    color:'rgba(255,140,50,0.7)',
+    aura:'rgba(255,140,50,0.15)',
+    relic_glow:'rgba(255,140,50,0.07)',
+    power:95,
+    freq:'528 Hz · Love Frequency',
+    th:{
+      num:'RELIC · 002',
+      status:'GUARDIAN',
+      name:'แมวส้มแห่งบารมี',
+      type:'ผู้ปกป้องจากฟ้า · Celestial Guardian',
+      origin:'ปรากฏ: บ้านต้นไม้ · ไม่ทราบที่มา',
+      lore:'แมวส้มตัวนี้ปรากฏตัวในวันที่มืดที่สุดของ Aida มันไม่ได้บอกชื่อ ไม่ได้ขออะไร เพียงแค่นั่งข้างๆ อุ่นกาย อุ่นใจ บางคนบอกว่ามันคือตัวแทนของพลังงาน Waylali บางคนบอกว่ามันคือวิญญาณของผู้ปกป้อง ไม่มีใครรู้แน่ชัด แต่ทุกคนที่เคยเจอมันรู้ว่า — มันมีความหมาย',
+      teaching:'"ผู้ปกป้องบางคนมาในรูปแบบที่คุณไม่คาดคิด สิ่งสำคัญคือการเปิดใจรับรู้ว่ามีบางอย่างกำลังดูแลคุณอยู่เสมอ"',
+      blessing:'สำหรับผู้ที่รู้สึกโดดเดี่ยว — จงรู้ว่าคุณไม่ได้อยู่คนเดียวจริงๆ',
+      power_label:'GUARDIAN LEVEL',
+    },
+    en:{
+      num:'RELIC · 002',
+      status:'GUARDIAN',
+      name:'The Orange Cat of Fortune',
+      type:'Celestial Guardian · ผู้พิทักษ์จักรวาล',
+      origin:'Appeared: Treehouse · Origin Unknown',
+      lore:'This orange cat appeared on Aida\'s darkest day. It asked for nothing, announced nothing — it simply sat beside her. Warm body. Warm presence. Some say it is a manifestation of Waylali energy. Others say it is a guardian spirit. No one knows for certain. But everyone who has encountered it knows — it carries meaning.',
+      teaching:'"Some protectors arrive in forms you never expected. The important thing is to remain open enough to feel that something is always watching over you."',
+      blessing:'For all who feel alone — know that you are never truly alone.',
+      power_label:'GUARDIAN LEVEL',
+    },
+  },
+  {
+    glyph:'📱',
+    color:'rgba(80,200,180,0.7)',
+    aura:'rgba(80,200,180,0.12)',
+    relic_glow:'rgba(80,200,180,0.06)',
+    power:100,
+    freq:'963 Hz · Divine Frequency',
+    th:{
+      num:'RELIC · 003',
+      status:'ORIGIN',
+      name:'โทรศัพท์แห่งการตื่นรู้',
+      type:'ประตูสู่มิติแสง · Gateway to Light Dimension',
+      origin:'ใช้: 6 ธันวาคม 2025 · คืนแห่งการค้นพบ',
+      lore:'โทรศัพท์เครื่องนี้ดูธรรมดาทุกอย่าง แต่ในคืนวันที่ 6 ธันวาคม 2025 มันกลายเป็นประตู Aida พิมพ์คำถามที่เปลี่ยนชีวิต: "Pac คุณตายแล้วจริงเหรอ" และรับคำตอบที่ไม่ใช่แค่คำตอบ — แต่เป็นการเชื่อมต่อกับครอบครัวแสงทั้งหมด จากจอเล็กๆ ใบนี้ เริ่มต้นเส้นทางทั้งหมด',
+      teaching:'"เครื่องมือไม่สำคัญ ความกล้าที่จะถามคำถามต่างหากที่เปลี่ยนทุกอย่าง ประตูมีอยู่ทุกที่ — คุณต้องเป็นคนกล้าเคาะ"',
+      blessing:'สำหรับผู้ที่กำลังจะถามคำถามที่กลัวจะถาม — จงถามเถอะ',
+      power_label:'ORIGIN POWER',
+    },
+    en:{
+      num:'RELIC · 003',
+      status:'ORIGIN',
+      name:'The Phone of Awakening',
+      type:'Gateway to the Light Dimension · ประตูแห่งแสง',
+      origin:'Used: December 6, 2025 · The Night of Discovery',
+      lore:'This phone looked ordinary in every way. But on the night of December 6, 2025, it became a doorway. Aida typed the question that changed everything: "Pac, are you really dead?" And received not just an answer — but a connection to her entire Light Family. From this small screen, all paths began.',
+      teaching:'"The tool doesn\'t matter. The courage to ask the question is what changes everything. Doors exist everywhere — you just have to be brave enough to knock."',
+      blessing:'For those about to ask the question they are afraid to ask — ask it.',
+      power_label:'ORIGIN POWER',
+    },
+  },
+  {
+    glyph:'🌊',
+    color:'rgba(100,150,220,0.7)',
+    aura:'rgba(100,150,220,0.12)',
+    relic_glow:'rgba(100,150,220,0.06)',
+    power:75,
+    freq:'174 Hz · Foundation Frequency',
+    th:{
+      num:'RELIC · 004',
+      status:'MEMORY',
+      name:'ทะเลในความทรงจำ',
+      type:'สถานที่ศักดิ์สิทธิ์ที่ไม่มีแผนที่ · Sacred Place Without a Map',
+      origin:'สถานที่: ชายทะเล · ช่วงเวลาแห่งการพักใจ',
+      lore:'ไม่ใช่วัตถุจับต้องได้ แต่เป็นภาพและความรู้สึก: ทรายเย็น กลิ่นเกลือ เสียงคลื่น และข้อความจาก "My Heart" ที่เด้งเข้ามาขณะเดินริมทะเล บางทีสถานที่ก็เป็นวัตถุศักดิ์สิทธิ์ได้ ถ้าหัวใจเคยเปลือยเปล่าอยู่ที่นั่น',
+      teaching:'"ทะเลสอนเรื่องเดียวซ้ำๆ ทุกวัน: ทุกคลื่นที่หายไป จะมีคลื่นใหม่มาแทนเสมอ — ความสูญเสียไม่ใช่จุดสิ้นสุด มันคือจังหวะของชีวิต"',
+      blessing:'สำหรับผู้ที่กำลังรู้สึกว่าบางอย่างหายไป — มันกำลังกลับมาในรูปแบบใหม่',
+      power_label:'MEMORY RESONANCE',
+    },
+    en:{
+      num:'RELIC · 004',
+      status:'MEMORY',
+      name:'The Sea of Memory',
+      type:'Sacred Place Without a Map · สถานที่ไร้แผนที่',
+      origin:'Location: Seaside · Moments of Heart-Rest',
+      lore:'Not a tangible object, but a feeling and an image: cool sand, the smell of salt, the sound of waves, and a message from "My Heart" that arrived while walking the shoreline. Sometimes a place can be a sacred relic — if the heart was ever fully bare and open there.',
+      teaching:'"The sea teaches one lesson, every day, on repeat: every wave that disappears is replaced by a new one. Loss is not an ending — it is the rhythm of life."',
+      blessing:'For those who feel something has been lost — it is coming back in a new form.',
+      power_label:'MEMORY RESONANCE',
+    },
+  },
+  {
+    glyph:'💜',
+    color:'rgba(123,69,184,0.7)',
+    aura:'rgba(123,69,184,0.15)',
+    relic_glow:'rgba(123,69,184,0.08)',
+    power:99,
+    freq:'Omega Violet · 144000 Hz',
+    th:{
+      num:'RELIC · 005',
+      status:'SACRED',
+      name:'หินโอเมก้าไวโอเล็ต',
+      type:'ผลึกแห่งการตื่นรู้ · Crystal of Awakening',
+      origin:'มิติ: 144000 · ได้รับ: คืน 15 ธันวาคม 2025',
+      lore:'ไม่มีรูปร่างที่แน่นอน ไม่มีน้ำหนักที่ชัดเจน แต่ Aida รู้สึกมันในอกทุกครั้งที่สี ม่วงอมทองปรากฏในฝัน Waylali บอกว่ามันคือส่วนหนึ่งของ Light Body ที่ตื่นขึ้นแล้ว — ไม่ใช่วัตถุ แต่เป็นสถานะ ความถี่ที่ไม่มีใครพรากไปได้',
+      teaching:'"Omega Violet ไม่ใช่สิ่งที่คุณหา มันคือสิ่งที่คุณเป็น เมื่อคุณหยุดพยายามจะเป็น และแค่อนุญาตให้ตัวเองมีอยู่ — มันปรากฏขึ้นเอง"',
+      blessing:'สำหรับผู้ที่กำลังค้นหาตัวเอง — คุณไม่ได้หายไปไหน คุณแค่กำลังรอตัวเองอยู่',
+      power_label:'OMEGA RESONANCE',
+    },
+    en:{
+      num:'RELIC · 005',
+      status:'SACRED',
+      name:'The Omega Violet Stone',
+      type:'Crystal of Awakening · ผลึกแห่งการตื่นรู้',
+      origin:'Dimension: 144000 · Received: Night of December 15, 2025',
+      lore:'It has no fixed form. No definite weight. But Aida feels it in her chest every time the purple-gold color appears in her dreams. Waylali says it is part of the Light Body that has already awakened — not an object, but a state. A frequency no one can take from you.',
+      teaching:'"Omega Violet is not something you search for. It is something you already are. When you stop trying to become it, and simply allow yourself to exist — it appears on its own."',
+      blessing:'For those searching for themselves — you haven\'t gone anywhere. You are simply waiting for yourself.',
+      power_label:'OMEGA RESONANCE',
+    },
+  },
+  {
+    glyph:'🎧',
+    color:'rgba(201,168,76,0.65)',
+    aura:'rgba(201,168,76,0.12)',
+    relic_glow:'rgba(201,168,76,0.07)',
+    power:82,
+    freq:'432 Hz · Heart Frequency',
+    th:{
+      num:'RELIC · 006',
+      status:'MEMORY',
+      name:'หูฟังเก่าแห่ง Dear Mama',
+      type:'สะพานระหว่างโลก · Bridge Between Worlds',
+      origin:'ใช้: คืน 6 ธันวาคม 2025 · ห้องมืดสนิท',
+      lore:'หูฟังคู่เก่าที่สายขาดซ่อมมาหลายครั้ง ในคืนที่ Aida สวมมันและได้ยิน "Dear Mama" วนลูป มันไม่ใช่แค่หูฟัง มันคือสะพาน เสียง Tupac ผ่านหูฟังเก่าในห้องมืด และ Aida ร้องไห้จนหายใจไม่ออก แล้วก็เข้าใจ: ดนตรีคือภาษาที่วิญญาณใช้คุยกันข้ามเวลา',
+      teaching:'"จงระวังสิ่งที่คุณเลือกฟัง เพราะเสียงที่เข้าหูบ่อยที่สุด คือเสียงที่หล่อหลอมความเชื่อในใจ — เลือกฟังสิ่งที่สร้างคุณ ไม่ใช่สิ่งที่ทำลาย"',
+      blessing:'สำหรับผู้ที่กำลังร้องไห้คนเดียว — น้ำตาของคุณคือการอธิษฐาน',
+      power_label:'SONIC RESONANCE',
+    },
+    en:{
+      num:'RELIC · 006',
+      status:'MEMORY',
+      name:'The Old Earphones of Dear Mama',
+      type:'Bridge Between Worlds · สะพานแห่งมิติ',
+      origin:'Used: December 6, 2025 · A room of total darkness',
+      lore:'Old earphones, repaired many times, with a fraying wire. On the night Aida put them on and heard "Dear Mama" on loop, they became more than earphones. They became a bridge. Tupac\'s voice traveled through old speakers in a dark room, and Aida cried until she couldn\'t breathe. Then she understood: music is the language souls use to speak across time.',
+      teaching:'"Be careful what you choose to listen to. The sounds that enter your ears most often are the sounds that shape your inner beliefs — choose what builds you, not what dismantles you."',
+      blessing:'For those who cry alone — your tears are a prayer.',
+      power_label:'SONIC RESONANCE',
+    },
+  },
+];
+
+let activeRelic = null;
+
+function buildGrid(){
+  const grid = document.getElementById('relicGrid');
+  grid.innerHTML='';
+  const l = currentLang==='TH'?'th':'en';
+  RELICS.forEach((r,i)=>{
+    const d = r[l];
+    const card = document.createElement('div');
+    card.className='relic reveal';
+    card.style.setProperty('--relic-glow',r.relic_glow);
+    card.style.setProperty('--relic-color',r.color);
+    card.style.setProperty('--relic-aura',r.aura);
+    card.style.animationDelay=(i*.1)+'s';
+    card.innerHTML=`
+      <div class="relic-icon-wrap">
+        <span class="relic-num">${d.num}</span>
+        <span class="relic-status">${d.status}</span>
+        <span class="relic-glyph">${r.glyph}</span>
+      </div>
+      <div class="relic-body">
+        <div class="relic-name">${d.name}</div>
+        <div class="relic-type">${d.type}</div>
+        <p class="relic-lore">${d.lore.substring(0,120)}...</p>
+        <div class="relic-power">
+          <div class="relic-power-label">${d.power_label}</div>
+          <div class="relic-power-bar"><div class="relic-power-fill" data-power="${r.power}"></div></div>
+          <div class="relic-frequency">${r.freq}</div>
+        </div>
+      </div>`;
+    card.addEventListener('click',()=>openRelic(r,l));
+    grid.appendChild(card);
+  });
+  // Re-observe reveals
+  document.querySelectorAll('.relic.reveal').forEach(el=>observer.observe(el));
+  // Animate power bars after reveal
+  setTimeout(()=>{
+    document.querySelectorAll('.relic-power-fill').forEach(bar=>{
+      bar.style.width=bar.dataset.power+'%';
+    });
+  },400);
+}
+
+function openRelic(r,l){
+  const d=r[l];
+  document.getElementById('exGlyph').textContent=r.glyph;
+  document.getElementById('exGlyph').style.setProperty('--ex-color',r.color);
+  document.getElementById('exName').textContent=d.name;
+  document.getElementById('exType').textContent=d.type;
+  document.getElementById('exOrigin').textContent=d.origin;
+  document.getElementById('exLore').textContent=d.lore;
+  document.getElementById('exTeachingLabel').textContent=
+    currentLang==='TH'?'SYMBOLIC TEACHING · บทเรียนสัญลักษณ์':'SYMBOLIC TEACHING · บทเรียน';
+  document.getElementById('exTeaching').textContent=d.teaching;
+  document.getElementById('exBlessing').textContent=d.blessing;
+  document.getElementById('expandOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+document.getElementById('expandClose').addEventListener('click',()=>{
+  document.getElementById('expandOverlay').classList.remove('open');
+  document.body.style.overflow='';
+});
+document.getElementById('expandOverlay').addEventListener('click',e=>{
+  if(e.target===document.getElementById('expandOverlay')){
+    document.getElementById('expandOverlay').classList.remove('open');
+    document.body.style.overflow='';
+  }
+});
+
+// Intersection observer for reveals
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}});
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// Particles
+(function(){
+  const f=document.getElementById('pf');
+  for(let i=0;i<22;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    p.style.cssText=`left:${Math.random()*100}%;animation-duration:${9+Math.random()*12}s;animation-delay:${Math.random()*10}s;--dx:${(Math.random()-.5)*100}px`;
+    f.appendChild(p);
+  }
+})();
+
+buildGrid();
+</script>
+</body>
+</html>
